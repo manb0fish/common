@@ -718,17 +718,29 @@ export default class IOReader implements BytesReader {
   }
 
   private async flush_(buffer: Uint8Array) {
-    return new Promise<number>(async (resolve) => {
+    return new Promise<number>((resolve, reject) => {
       this.flushResolve = resolve
-      while (true) {
-        const len = await this.onFlush(buffer)
-        if (len !== IOError.AGAIN) {
-          this.flushResolve = null
-          resolve(len)
-          break
+      const poll = async () => {
+        // abort() settles this promise and clears flushResolve, which ends the polling
+        while (this.flushResolve === resolve) {
+          const len = await this.onFlush(buffer)
+          if (len !== IOError.AGAIN) {
+            if (this.flushResolve === resolve) {
+              this.flushResolve = null
+            }
+            resolve(len)
+            break
+          }
+          await new Sleep(0)
         }
-        await new Sleep(0)
       }
+      // an error of the source has to reach the caller, which would wait forever otherwise
+      poll().catch((error) => {
+        if (this.flushResolve === resolve) {
+          this.flushResolve = null
+        }
+        reject(error)
+      })
     })
   }
 
