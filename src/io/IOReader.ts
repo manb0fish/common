@@ -686,6 +686,13 @@ export default class IOReader implements BytesReader {
    */
   public async skip(length: number) {
 
+    // moving backwards only works inside the buffer, a negative pointer would
+    // silently read unrelated data
+    if (length < -this.pointer) {
+      this.error = IOError.INVALID_OPERATION
+      logger.fatal(`IOReader error, cannot skip back ${-length} bytes, only ${this.pointer} are buffered`)
+    }
+
     const backup = length
 
     while (this.remainingLength() < length) {
