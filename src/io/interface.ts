@@ -21,7 +21,7 @@ export interface Uint8ArrayInterface {
   set(array: ArrayLike<number>, offset?: number): void
   slice(start?: number, end?: number): Uint8Array
   subarray(begin?: number, end?: number): Uint8Array
-  subarray(begin: number, end: number, safe: boolean): Uint8ArrayInterface
+  subarray(begin: number, end: number | undefined, safe: boolean): Uint8ArrayInterface
   view?: DataView
   buffer: ArrayBufferLike
   length: number

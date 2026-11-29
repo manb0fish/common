@@ -76,7 +76,7 @@ export default class RingBuffer<T extends TypeArray> {
    * @param length 
    * @returns 
    */
-  public read(length: number): T {
+  public read(length: number): T | undefined {
     if (this.length === 0) {
       return
     }

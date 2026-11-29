@@ -24,15 +24,15 @@ export default class IOReaderSync implements BytesReaderSync {
 
   private littleEndian: boolean
 
-  private fileSize_: bigint
+  private fileSize_!: bigint
 
   public error: number
 
-  public onFlush: (buffer: Uint8Array) => number
+  public onFlush!: (buffer: Uint8Array) => number
 
-  public onSeek: (seek: bigint) => number
+  public onSeek!: (seek: bigint) => number
 
-  public onSize: () => bigint
+  public onSize!: () => bigint
 
   public flags: number
 

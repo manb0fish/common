@@ -22,7 +22,7 @@ export default class BitReader {
 
   public error: number
 
-  public onFlush: (data: Uint8Array) => number
+  public onFlush!: (data: Uint8Array) => number
 
   /**
    * @param data 待读取的字节

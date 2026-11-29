@@ -10,8 +10,8 @@ export default class SeekableWriteBuffer {
   private startPos: bigint
   private endPos: bigint
 
-  private index: number
-  private offset: number
+  private index!: number
+  private offset!: number
 
   constructor() {
     this.queue = []

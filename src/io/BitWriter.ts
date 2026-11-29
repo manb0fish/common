@@ -22,7 +22,7 @@ export default class BitWriter {
 
   public error: number
 
-  public onFlush: (data: Uint8Array, pos?: number) => number
+  public onFlush!: (data: Uint8Array, pos?: number) => number
 
   /**
    * @param data 待写的 Uint8Array

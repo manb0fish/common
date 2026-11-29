@@ -25,19 +25,19 @@ export default class IOReader implements BytesReader {
 
   private littleEndian: boolean
 
-  private fileSize_: bigint
+  private fileSize_!: bigint
 
   public error: number
 
-  public onFlush: (buffer: Uint8Array) => Promise<number> | number
+  public onFlush!: (buffer: Uint8Array) => Promise<number> | number
 
-  public onSeek: (seek: bigint) => Promise<number> | number
+  public onSeek!: (seek: bigint) => Promise<number> | number
 
-  public onSize: () => Promise<bigint> | bigint
+  public onSize!: () => Promise<bigint> | bigint
 
   public flags: number
 
-  private flushResolve: (ret: number) => void
+  private flushResolve: ((ret: number) => void) | null = null
 
   /**
    * @param data 待读取的字节

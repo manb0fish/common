@@ -26,7 +26,7 @@ export default class BufferReader implements BytesReaderSync {
    */
   constructor(data: Uint8ArrayInterface, bigEndian: boolean = true) {
     this.buffer = data
-    this.data = data instanceof Uint8Array ? new DataView(data.buffer) : data.view
+    this.data = data instanceof Uint8Array ? new DataView(data.buffer) : data.view!
     this.byteStart = data instanceof Uint8Array ? data.byteOffset : 0
 
     this.pos = 0
@@ -401,7 +401,7 @@ export default class BufferReader implements BytesReaderSync {
    */
   public resetBuffer(data: Uint8ArrayInterface, bigEndian: boolean = true) {
     this.buffer = data
-    this.data = data instanceof Uint8Array ? new DataView(data.buffer) : data.view
+    this.data = data instanceof Uint8Array ? new DataView(data.buffer) : data.view!
     this.byteStart = data instanceof Uint8Array ? data.byteOffset : 0
 
     this.pos = 0

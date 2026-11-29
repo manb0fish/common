@@ -8,26 +8,26 @@ export default class FileIO {
 
   private handler: FileSystemFileHandle
 
-  private file: File
+  private file!: File
 
-  private pos: number
+  private pos!: number
 
-  private writer: FileSystemWritableFileStream
+  private writer!: FileSystemWritableFileStream
 
   private append: boolean
 
-  private reader: FileReader
+  private reader!: FileReader
 
-  private size: number
+  private size!: number
 
-  private blobSlice: (start?: number, end?: number, contentType?: string) => Blob
+  private blobSlice!: (start?: number, end?: number, contentType?: string) => Blob
 
   private readied: boolean
 
   private readHold: {
-    resolve: (data?: any) => void,
-    reject: (data?: any) => void,
-  }
+    resolve: (data: ArrayBuffer) => void,
+    reject: (reason: unknown) => void,
+  } | null = null
 
   constructor(handler: FileSystemFileHandle, append: boolean = false) {
     this.handler = handler
@@ -50,10 +50,16 @@ export default class FileIO {
 
     this.blobSlice = File.prototype.slice || File.prototype.mozSlice || File.prototype.webkitSlice
 
-    this.reader.onloadend = (event) => {
-      if (this.readHold) {
-        this.readHold.resolve(event.target.result)
+    this.reader.onloadend = () => {
+      const hold = this.readHold
+      if (hold) {
         this.readHold = null
+        if (this.reader.error) {
+          hold.reject(this.reader.error)
+        }
+        else {
+          hold.resolve(this.reader.result as ArrayBuffer)
+        }
       }
     }
 
@@ -63,8 +69,9 @@ export default class FileIO {
   private async write_(data: BufferSource) {
     await this.writer.write(data)
     this.pos += data.byteLength
+    // a write can start inside of the file and end behind it
     if (this.pos > this.size) {
-      this.size += data.byteLength
+      this.size = this.pos
     }
   }
 
@@ -173,7 +180,8 @@ export default class FileIO {
 
   public async destroy() {
     await this.close_()
-    this.handler = null
-    this.file = null
+    // nothing is used after this, which the types do not express
+    this.handler = null!
+    this.file = null!
   }
 }

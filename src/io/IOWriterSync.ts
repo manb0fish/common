@@ -22,8 +22,8 @@ export default class IOWriterSync implements BytesWriterSync {
 
   public error: number
 
-  public onFlush: (data: Uint8Array, pos?: bigint) => number
-  public onSeek: (seek: bigint) => number
+  public onFlush!: (data: Uint8Array, pos?: bigint) => number
+  public onSeek!: (seek: bigint) => number
 
   /**
    * @param data 待写的 Uint8Array

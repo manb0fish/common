@@ -58,7 +58,8 @@ export default class SafeFileIO extends FileIO {
   public async destroy() {
     await super.destroy()
     this.commandQueue.clear()
-    this.commandQueue = null
+    // nothing is queued after this, which the types do not express
+    this.commandQueue = null!
   }
 
   get writeQueueSize() {
