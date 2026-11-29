@@ -35,8 +35,9 @@ export default class AESSoftDecryptor {
   // Using view.getUint32() also swaps the byte order.
   private uint8ArrayToUint32Array_(arrayBuffer: ArrayBuffer) {
     const view = new DataView(arrayBuffer)
-    const newArray = new Uint32Array(4)
-    for (let i = 0; i < 4; i++) {
+    // 4 words for an IV or a 128 bit key, 8 for a 256 bit key
+    const newArray = new Uint32Array(arrayBuffer.byteLength >>> 2)
+    for (let i = 0; i < newArray.length; i++) {
       newArray[i] = view.getUint32(i * 4)
     }
 
@@ -109,7 +110,7 @@ export default class AESSoftDecryptor {
   public async expandKey(keyBuffer: ArrayBuffer) {
     const key = this.uint8ArrayToUint32Array_(keyBuffer)
 
-    if (this.key) {
+    if (this.key.length === key.length) {
       let sameKey = true
       let offset = 0
 
