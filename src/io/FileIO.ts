@@ -20,7 +20,7 @@ export default class FileIO {
 
   private size: number
 
-  private blobSlice: (start?: number, end?: number, contentType?: string) => void
+  private blobSlice: (start?: number, end?: number, contentType?: string) => Blob
 
   private readied: boolean
 
