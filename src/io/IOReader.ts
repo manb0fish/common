@@ -607,7 +607,16 @@ export default class IOReader implements BytesReader {
 
       if (!got) {
         str += await this.readString(this.remainingLength())
-        await this.flush()
+        try {
+          await this.flush()
+        }
+        catch (error) {
+          // the last line need not be terminated
+          if (this.error !== IOError.END || !str) {
+            throw error
+          }
+          return str
+        }
       }
       else {
         break
