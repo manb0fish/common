@@ -104,6 +104,11 @@ export default class IPCPort extends Emitter {
 
   public reply(request: RpcMessage, result?: any, error?: Data, transfer: any[] = []) {
 
+    // nobody is waiting for an answer once the port is closed
+    if (!this.port) {
+      return
+    }
+
     const data: Data = {
       seq: request.seq
     }
